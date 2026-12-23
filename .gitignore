@@ -1,0 +1,24 @@
+# External dataset (download separately; do not redistribute without confirming license)
+weather.csv
+*.csv
+!results/*.csv
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Model checkpoints & local outputs
+*.pt
+*.pth
+weather_window36_results/
+weather_full_score_results/
+weather_window36_residual_results/
+
+# Course submission documents & IDE
+*.docx
+*.pdf
+.idea/
+.vscode/
+.DS_Store

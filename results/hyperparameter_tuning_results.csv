@@ -1,0 +1,5 @@
+config,window_size,hidden_size,num_layers,best_epoch,best_val_mse
+win36_hid128_layers1,36,128,1,8,0.0012379589082931709
+win36_hid64_layers1,36,64,1,7,0.002210842768401741
+win36_hid128_layers2,36,128,2,7,0.002360464769250315
+win36_hid64_layers2,36,64,2,8,0.002634337523229606

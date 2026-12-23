@@ -1,0 +1,74 @@
+模型结构说明
+==========
+输入特征数：16
+最佳超参数：ModelConfig(window_size=36, hidden_size=128, num_layers=1)
+
+主模型：LSTM + Attention + MLP regression head
+AttentionLSTMRegressor(
+  (lstm): LSTM(16, 128, batch_first=True)
+  (attention): Sequential(
+    (0): Linear(in_features=128, out_features=128, bias=True)
+    (1): Tanh()
+    (2): Linear(in_features=128, out_features=1, bias=True)
+  )
+  (head): Sequential(
+    (0): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+    (1): Linear(in_features=128, out_features=64, bias=True)
+    (2): ReLU()
+    (3): Dropout(p=0.2, inplace=False)
+    (4): Linear(in_features=64, out_features=1, bias=True)
+  )
+)
+
+基线模型：MLPBaseline，展平时间窗口后进行回归
+MLPBaseline(
+  (net): Sequential(
+    (0): Flatten(start_dim=1, end_dim=-1)
+    (1): Linear(in_features=576, out_features=256, bias=True)
+    (2): ReLU()
+    (3): Dropout(p=0.2, inplace=False)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ReLU()
+    (6): Dropout(p=0.2, inplace=False)
+    (7): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+
+概率模型：ProbabilisticAttentionLSTM，输出 mean 和 log variance，损失函数为 Gaussian NLL
+ProbabilisticAttentionLSTM(
+  (lstm): LSTM(16, 128, batch_first=True)
+  (attention): Sequential(
+    (0): Linear(in_features=128, out_features=128, bias=True)
+    (1): Tanh()
+    (2): Linear(in_features=128, out_features=1, bias=True)
+  )
+  (head): Sequential(
+    (0): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+    (1): Linear(in_features=128, out_features=64, bias=True)
+    (2): ReLU()
+    (3): Dropout(p=0.2, inplace=False)
+    (4): Linear(in_features=64, out_features=2, bias=True)
+  )
+)
+
+ResidualAttentionLSTM: LSTM + Attention model trained on standardized delta_T = next T (degC) - last window T (degC). Final prediction is last_window_T + predicted_delta_T after inverse delta standardization and validation calibration.
+ResidualAttentionLSTM(
+  (lstm): LSTM(16, 128, batch_first=True)
+  (attention): Sequential(
+    (0): Linear(in_features=128, out_features=128, bias=True)
+    (1): Tanh()
+    (2): Linear(in_features=128, out_features=1, bias=True)
+  )
+  (head): Sequential(
+    (0): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+    (1): Linear(in_features=128, out_features=64, bias=True)
+    (2): ReLU()
+    (3): Dropout(p=0.2, inplace=False)
+    (4): Linear(in_features=64, out_features=1, bias=True)
+  )
+)
+Residual delta scaler: {'delta_mean': 0.00038669235073029995, 'delta_std': 0.2718818187713623}
+Residual delta calibration: {'name': 'linear_validation_calibration', 'intercept': 0.001730212476104498, 'slope': 1.0760042858816738, 'validation_delta_mse': 0.03429463133215904}
+
+NaiveLastValueBaseline: no-training baseline. It predicts the next T (degC) as the last observed T (degC) in the input window and inverse-transforms it back to Celsius.
+NaiveLastValueBaseline(prediction=last observed T (degC) in the input window, trainable_parameters=0)

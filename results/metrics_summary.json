@@ -1,0 +1,159 @@
+{
+  "framework": "PyTorch",
+  "task": "Past multivariate weather sequence -> next-step T (degC)",
+  "data_path": "weather.csv",
+  "load_report": {
+    "rows": 52696,
+    "columns": 22,
+    "date_start": "2020-01-01 00:10:00",
+    "date_end": "2021-01-01 00:00:00",
+    "minus_9999_cells": 81,
+    "initial_nan_cells": 0
+  },
+  "missing_report": {
+    "train_nan_before": 81,
+    "val_nan_before": 0,
+    "test_nan_before": 0,
+    "train_nan_after": 0,
+    "val_nan_after": 0,
+    "test_nan_after": 0
+  },
+  "data_config": {
+    "top_features": 12,
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "include_ot": false,
+    "add_time_features": true,
+    "add_wind_direction_features": true
+  },
+  "train_config": {
+    "batch_size": 256,
+    "final_epochs": 50,
+    "tune_epochs": 8,
+    "patience": 8,
+    "tune_patience": 3,
+    "learning_rate": 0.001,
+    "weight_decay": 1e-05,
+    "dropout": 0.2,
+    "seed": 42,
+    "prediction_plot_points": 200,
+    "attention_plot_samples": 64
+  },
+  "device": "cuda",
+  "feature_columns": [
+    "T (degC)",
+    "Tpot (K)",
+    "Tlog (degC)",
+    "VPmax (mbar)",
+    "rho (g/m**3)",
+    "Tdew (degC)",
+    "VPdef (mbar)",
+    "VPact (mbar)",
+    "H2OC (mmol/mol)",
+    "sh (g/kg)",
+    "dayofyear_cos",
+    "dayofyear_sin",
+    "hour_sin",
+    "hour_cos",
+    "wd_sin",
+    "wd_cos"
+  ],
+  "engineered_feature_columns": [
+    "hour_sin",
+    "hour_cos",
+    "dayofyear_sin",
+    "dayofyear_cos",
+    "wd_sin",
+    "wd_cos"
+  ],
+  "train_medians_for_fill": {
+    "p (mbar)": 991.09,
+    "T (degC)": 11.95,
+    "Tpot (K)": 286.02,
+    "Tdew (degC)": 5.23,
+    "rh (%)": 69.64,
+    "VPmax (mbar)": 14.0,
+    "VPact (mbar)": 8.87,
+    "VPdef (mbar)": 3.6,
+    "sh (g/kg)": 5.6,
+    "H2OC (mmol/mol)": 8.98,
+    "rho (g/m**3)": 1203.71,
+    "wv (m/s)": 1.77,
+    "max. wv (m/s)": 3.09,
+    "wd (deg)": 199.1,
+    "rain (mm)": 0.0,
+    "raining (s)": 0.0,
+    "SWDR (W/m�)": 18.06,
+    "PAR (�mol/m�/s)": 42.71,
+    "max. PAR (�mol/m�/s)": 50.19,
+    "Tlog (degC)": 22.19,
+    "OT": 421.2,
+    "hour_sin": 1.2246467991473532e-16,
+    "hour_cos": 6.123233995736766e-17,
+    "dayofyear_sin": 0.4536930510022483,
+    "dayofyear_cos": -0.45369305100224844,
+    "wd_sin": -0.2789911060392288,
+    "wd_cos": -0.5490228179981321
+  },
+  "best_hyperparameter_config": {
+    "window_size": 36,
+    "hidden_size": 128,
+    "num_layers": 1
+  },
+  "split_rows": {
+    "train": 36887,
+    "validation": 7904,
+    "test": 7905
+  },
+  "windowed_samples": {
+    "train": 36851,
+    "validation": 7868,
+    "test": 7869
+  },
+  "target_scaler": {
+    "target_mean": 11.978743188657251,
+    "target_std": 7.718422186776981
+  },
+  "residual_delta_scaler": {
+    "delta_mean": 0.00038669235073029995,
+    "delta_std": 0.2718818187713623
+  },
+  "residual_delta_calibration": {
+    "name": "linear_validation_calibration",
+    "intercept": 0.001730212476104498,
+    "slope": 1.0760042858816738,
+    "validation_delta_mse": 0.03429463133215904
+  },
+  "test_metrics_original_celsius_scale": {
+    "AttentionLSTM": {
+      "MSE": 0.03376893326640129,
+      "MAE": 0.13887174427509308,
+      "R2": 0.9976669319319919
+    },
+    "MLPBaseline": {
+      "MSE": 0.2144378125667572,
+      "MAE": 0.3867602050304413,
+      "R2": 0.9851846657193042
+    },
+    "ProbLSTM_mean": {
+      "MSE": 0.08769284188747406,
+      "MAE": 0.23355501890182495,
+      "R2": 0.9939413725619346
+    },
+    "NaiveLastValueBaseline": {
+      "MSE": 0.03143499791622162,
+      "MAE": 0.1180175319314003,
+      "R2": 0.9978281816364841
+    },
+    "ResidualAttentionLSTM": {
+      "MSE": 0.024135278537869453,
+      "MAE": 0.1052730530500412,
+      "R2": 0.9983325132418166
+    }
+  },
+  "prob_lstm_test_nll_standardized": -2.231577135962412,
+  "prediction_plot_segment": {
+    "start": 684,
+    "end": 884
+  }
+}
