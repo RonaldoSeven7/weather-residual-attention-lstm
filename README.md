@@ -148,3 +148,11 @@ python train_weather_lstm.py   --data weather.csv --window-sizes 36 --hidden-siz
 - Independently authored (AI coding assistance used for comments/structuring).
 - Dataset reference: 2020 Jena weather station 10-minute observations (commonly distributed via MPI-BGC / Autoformer benchmarks; not redistributed here).
 - `LICENSE`: Pending explicit confirmation before public release.
+
+## 数据格式示例与后续展望 / Data Format & Future Work
+
+- **本地数据准备**：因原始 `weather.csv` 的再分发许可尚未确认，本仓库未包含数据文件。如需复现，请准备包含时间戳与气温/气象特征列（与 `train_weather_lstm.py` 参数对应）的 CSV 文件置于项目根目录后运行脚本。
+- **后续展望 / Future Work**：
+  - 提供基于公开气象数据集（如 Jena Climate）的自动下载与预处理脚本。
+  - 增加 GRU、TCN 与轻量 Transformer 的多步预测对比基线。
+  - 补充合成小样本冒烟测试，便于无 GPU 环境快速验证训练流水线。
